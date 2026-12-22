@@ -477,9 +477,8 @@ export default function CalendarPage() {
                 dayMaxEvents: false,
                 titleFormat: (date) => {
                   const s = date.start;
-                  const eMarker = date.end
-                    ? new Date(date.end.marker.getTime() - 86400000)
-                    : s.marker;
+                  // end は週の最終日（日曜）の終わりを指すので、日数の補正は不要
+                  const eMarker = date.end?.marker ?? s.marker;
                   const sy = s.year, sm = s.month + 1, sd = s.day;
                   const ey = eMarker.getUTCFullYear(), em = eMarker.getUTCMonth() + 1, ed = eMarker.getUTCDate();
                   if (sy !== ey) return `${sy}/${sm}/${sd}-${ey}/${em}/${ed}`;
