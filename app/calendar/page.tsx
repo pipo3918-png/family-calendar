@@ -10,6 +10,7 @@ import type { EventClickArg, DateSelectArg, EventDropArg, EventChangeArg, EventC
 import type { DateClickArg } from "@fullcalendar/interaction";
 import NavIcons from "@/components/NavIcons";
 import TimePicker from "@/components/TimePicker";
+import { isHoliday } from "@/lib/holidays";
 
 type User = { id: number; name: string; email: string; color: string };
 type Tag = { id: number; name: string };
@@ -505,8 +506,12 @@ export default function CalendarPage() {
               );
             }}
             dayCellContent={(info) => info.view.type === "dayGridWeek" ? "" : info.dayNumberText}
+            dayHeaderClassNames={(info) =>
+              info.view.type === "dayGridWeek" && isHoliday(info.date) ? ["fc-day-holiday"] : []
+            }
             dayCellClassNames={(info) => {
               const d = info.date.getDay();
+              if (isHoliday(info.date)) return ["fc-day-holiday", "!bg-rose-50"];
               if (d === 6) return ["!bg-blue-50"];
               if (d === 0) return ["!bg-rose-50"];
               return [];
