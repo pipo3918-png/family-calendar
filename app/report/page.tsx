@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import NavIcons from "@/components/NavIcons";
 
 type TagStat = { name: string; count: number };
 type ParticipantStat = {
@@ -71,14 +71,7 @@ export default function ReportPage() {
             wapicoco <span className="text-sky-400 font-light">calendar</span>
           </span>
         </div>
-        <div className="flex items-center gap-3">
-          <Link href="/calendar" className="text-xs font-semibold text-sky-500 hover:text-sky-700 transition-colors px-3 py-1.5 rounded-full hover:bg-sky-50">
-            カレンダー
-          </Link>
-          <span className="text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-teal-400 px-3 py-1.5 rounded-full">
-            レポート
-          </span>
-        </div>
+        <NavIcons current="/report" />
       </header>
 
       <div className="flex-1 px-5 py-6 max-w-2xl mx-auto w-full">

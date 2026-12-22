@@ -8,7 +8,7 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import type { EventClickArg, DateSelectArg, EventDropArg, EventChangeArg, EventContentArg } from "@fullcalendar/core";
 import type { DateClickArg } from "@fullcalendar/interaction";
-import Link from "next/link";
+import NavIcons from "@/components/NavIcons";
 import TimePicker from "@/components/TimePicker";
 
 type User = { id: number; name: string; email: string; color: string };
@@ -442,12 +442,7 @@ export default function CalendarPage() {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-teal-400 px-3 py-1.5 rounded-full">
-            カレンダー
-          </span>
-          <Link href="/report" className="text-xs font-semibold text-sky-500 px-3 py-1.5 rounded-full hover:bg-sky-50">
-            レポート
-          </Link>
+          <NavIcons current="/calendar" />
           {me && (
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1.5 bg-sky-50 rounded-full px-2.5 py-1.5">

@@ -54,6 +54,19 @@ function getDb() {
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       UNIQUE(user_id, date)
     );
+
+    CREATE TABLE IF NOT EXISTS tasks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      kind TEXT NOT NULL DEFAULT 'do',
+      due_date TEXT,
+      assignees TEXT,
+      notes TEXT,
+      done INTEGER NOT NULL DEFAULT 0,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   // 既存DBへのカラム追加（エラーは無視）
